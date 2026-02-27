@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      background-color: antiquewhite;
+      color: brown;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    input {
+      width: 400px;
+      height: 30px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      margin-left: 105px;
+      padding: 5px;
+      margin-bottom: 50px;
+      border: 1px solid brown;
+    }
+    select{
+      border: 1px solid brown;
+      outline: none;
+    
+    }
+  </style>
+  <body>
+    <div class="div" style="display: flex; gap: 20px">
+      <input type="text" placeholder="search a spell" />
+      <select
+        style="width: 150px; height: 30px; border-radius: 20px; margin-top: 5px"
+      >
+        <option value="none">none</option>
+        <option value="transparent">transparent</option>
+        <option value="red">red</option>
+        <option value="icyblue">icyblue</option>
+        <option value="blue">blue</option>
+        <option value="purple">purple</option>
+        <option value="gold">gold</option>
+      </select>
+    </div>
+    <div class="container"></div>
+   
+    <script>
+      const container = document.querySelector(".container");
+      const input = document.querySelector("input");
+      const select = document.querySelector("select");
+      async function addNew() {
+        const promise = await fetch(
+          "https://wizard-world-api.herokuapp.com/Spells",
+        );
+        const data = await promise.json();
+        for (let i = 0; i < data.length; i++) {
+          const div = document.createElement("div");
+          div.innerHTML = `
+           <div
+      style="
+        display: flex;
+        flex-direction: column;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid brown;
+      "
+    >
+      <h1>${data[i].name}</h1>
+      <span>Type:${data[i].type}</span>
+      <span>Light:${data[i].light}</span>
+      <span>Effect:${data[i].effect}</span>
+    </div>`;
+    container.appendChild(div);
+        }
+      }
+      addNew();
+      input.addEventListener("input", async function () {
+        container.innerHTML="";
+        const promise = await fetch(
+          "https://wizard-world-api.herokuapp.com/Spells",
+        );
+        const data = await promise.json();
+        const value=input.value.trim().toLowerCase();
+        for(let i=0;i<data.length;i++){
+          if (data[i].name.toLowerCase().includes(value)){
+            const div = document.createElement("div");
+          div.innerHTML = `
+           <div
+      style="
+        display: flex;
+        flex-direction: column;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid brown;
+      "
+    >
+      <h1>${data[i].name}</h1>
+      <span>Type:${data[i].type}</span>
+      <span>Light:${data[i].light}</span>
+      <span>Effect:${data[i].effect}</span>
+    </div>`;
+    container.appendChild(div);
+          }
+        }
+        
+      });
+      select.addEventListener("change", async function () {
+        container.innerHTML="";
+        const selectValue=select.value.toLowerCase();
+        const promise = await fetch(
+          "https://wizard-world-api.herokuapp.com/Spells",
+        );
+        const data = await promise.json();
+        for(let i=0;i<data.length;i++){
+          if (data[i].light.toLowerCase().includes(selectValue)){
+            const div = document.createElement("div");
+          div.innerHTML = `
+           <div
+      style="
+        display: flex;
+        flex-direction: column;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid brown;
+      "
+    >
+      <h1>${data[i].name}</h1>
+      <span>Type:${data[i].type}</span>
+      <span>Light:${data[i].light}</span>
+      <span>Effect:${data[i].effect}</span>
+    </div>`;
+    container.appendChild(div);
+          }
+        }
+      })
+    </script>
+  </body>
+</html>
